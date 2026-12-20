@@ -1,0 +1,173 @@
+@font-face {
+  font-family: "InterVariable";
+  src: url("InterVariable.ttf") format("truetype");
+  font-weight: 100 900;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: #fff;
+  font-family: "InterVariable", Arial, sans-serif;
+}
+
+#word-cloud,
+#blur-cloud {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#word-cloud {
+  z-index: 1;
+  filter: saturate(1);
+  transition: filter 8s ease;
+}
+
+body.center-active #word-cloud {
+  filter: saturate(1.65);
+}
+
+#blur-cloud {
+  z-index: 2;
+  opacity: 0;
+  filter: blur(16px);
+  transition: opacity 0.8s ease;
+  -webkit-mask-image: radial-gradient(
+    circle 240px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.8) 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 240px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.8) 55%,
+    transparent 100%
+  );
+}
+
+body.center-active #blur-cloud {
+  opacity: 0.9;
+}
+
+.cloud-word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-family: "InterVariable", Arial, sans-serif;
+  font-size: clamp(72px, 16vw, 240px);
+  font-weight: 800;
+  line-height: 0.9;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: word-fade-in 2s ease-out forwards;
+  pointer-events: none;
+}
+
+.glyph {
+  display: inline-block;
+  transform: translate(0, 0) scale(1);
+  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+@keyframes word-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.4;
+  }
+}
+
+#center-hover {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: min(80vw, 1000px);
+  height: min(45vh, 420px);
+  transform: translate(-50%, -50%);
+  background: transparent;
+  cursor: crosshair;
+}
+
+#collected-sentence {
+  position: fixed;
+  left: 50%;
+  bottom: 55px;
+  z-index: 10;
+  width: min(90vw, 1000px);
+  transform: translateX(-50%);
+  color: #222;
+  font-family: "InterVariable", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}
+
+#info {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  color: #222;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+#info span:first-child {
+  grid-column: 1;
+  text-align: left;
+}
+
+#info span:nth-child(2) {
+  grid-column: 3;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .cloud-word {
+    font-size: clamp(54px, 18vw, 130px);
+  }
+
+  #center-hover {
+    width: 90vw;
+    height: 40vh;
+  }
+
+  #collected-sentence {
+    bottom: 48px;
+    font-size: 11px;
+  }
+
+  #info {
+    font-size: 9px;
+    gap: 6px;
+  }
+}
